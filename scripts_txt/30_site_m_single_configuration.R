@@ -78,7 +78,7 @@ main <- function() {
   X <- readRDS(file.path(TXT_MODULAR_OBJ, "txt_representations.rds"))$intensity_raw
   keep <- !is.na(meta$label_res_sen)
   meta <- meta[keep]; X <- X[keep, , drop = FALSE]
-  A <- meta$source_lab == "ALVAREZ"; M <- meta$source_lab == "MALBRAN"
+  A <- meta$source_lab == "SITE_A"; M <- meta$source_lab == "SITE_M"
 
   comp <- meta[, .(obs = .N, cepas = uniqueN(strain_id)), by = .(source_lab, label_res_sen)]
   print(comp); fwrite(comp, file.path(OUT, "composicion.csv"))

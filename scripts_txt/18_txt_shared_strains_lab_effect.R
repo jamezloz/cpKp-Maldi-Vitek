@@ -130,7 +130,7 @@ main <- function() {
       p <- ggplot(pcoa_dt, aes(PC1, PC2, color = source_lab, shape = treatment)) +
         geom_point(size = 2.5, alpha = 0.85) +
         geom_line(aes(group = paste(strain_id, treatment)), color = "grey65", linewidth = 0.3) +
-        scale_color_manual(values = c(ALVAREZ = "#E64B35", MALBRAN = "#4DBBD5")) +
+        scale_color_manual(values = c(SITE_A = "#E64B35", SITE_M = "#4DBBD5")) +
         theme_bw() +
         labs(
           title = paste0("PCoA (", dist_name, ") — ", nm, " — ",

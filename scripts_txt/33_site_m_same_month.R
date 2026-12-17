@@ -31,7 +31,7 @@ main <- function() {
   X <- readRDS(file.path(TXT_MODULAR_OBJ, "txt_matrix_raw.rds"))
   stopifnot(nrow(meta) == nrow(X))
   meta[, fila := .I]
-  meta <- meta[source_lab == "MALBRAN" & !is.na(label_res_sen)]
+  meta <- meta[source_lab == "SITE_M" & !is.na(label_res_sen)]
   meta[, mes := vapply(path, mes_de_cabecera, character(1))]
   cat("Espectros del sitio M con mes:", nrow(meta), "\n")
 

@@ -1,5 +1,6 @@
 # Sensitivity of the main results to strain codes with suffixes (Sections 2.1, 2.9).
-# Eleven strains have a second entry under a suffixed code (e.g. HP01 and HP01.1).
+# Eleven strains have a second entry under a suffixed code (a base code and the
+# same code with a ".1" suffix).
 # Internal classification, the cross-site designs of 07d and the ST307 control of 19
 # are repeated with partitions blocked by code and by base code (same seeds).
 source("scripts_txt/00_shared_utils.R")
@@ -45,7 +46,7 @@ fit_bal <- function(X, y, tr, te) {
 }
 
 crosslab <- function(X, y, meta, g, seed) {
-  is_a <- meta$source_lab == "ALVAREZ"; is_m <- meta$source_lab == "MALBRAN"
+  is_a <- meta$source_lab == "SITE_A"; is_m <- meta$source_lab == "SITE_M"
   ga <- unique(g[is_a]); shared <- intersect(ga, unique(g[is_m]))
   intra <- rbindlist(mclapply(seq_len(N_ITER), function(i) {
     set.seed(seed + i); h <- sample(ga, floor(0.8 * length(ga)))

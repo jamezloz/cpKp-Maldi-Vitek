@@ -32,7 +32,7 @@ pairs_sp <- M[strain_id %in% shared_ids,
               .(n_sites = uniqueN(source_lab)), by = sp][n_sites == 2]$sp
 cat(sprintf("Pares (cepa, protocolo) medidos en ambos sitios: %d\n", length(pairs_sp)))
 
-train_rows <- which(!(M$strain_id %in% shared_ids) & M$source_lab == "ALVAREZ")
+train_rows <- which(!(M$strain_id %in% shared_ids) & M$source_lab == "SITE_A")
 cat(sprintf("Entrenamiento (Site A, no compartidas): %d filas, %d cepas\n",
             length(train_rows), uniqueN(M$strain_id[train_rows])))
 print(M[train_rows][, .N, by = mechanism])
@@ -47,8 +47,8 @@ fit_and_predict <- function(tr_rows) {
   fit <- randomForest(x = X[tr_rows, keep, drop = FALSE], y = ytr, ntree = 500)
 
   out <- rbindlist(lapply(pairs_sp, function(s) {
-    ra <- which(M$sp == s & M$source_lab == "ALVAREZ")[1]
-    rm_ <- which(M$sp == s & M$source_lab == "MALBRAN")[1]
+    ra <- which(M$sp == s & M$source_lab == "SITE_A")[1]
+    rm_ <- which(M$sp == s & M$source_lab == "SITE_M")[1]
     data.table(
       sp       = s,
       strain_id = M$strain_id[ra],

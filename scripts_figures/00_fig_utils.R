@@ -14,7 +14,7 @@ dir.create(FIG_OUT, recursive = TRUE, showWarnings = FALSE)
 COL_RES_SEN <- c(RES = "#C0392B", SEN = "#2980B9")
 COL_MECH    <- c(KPC = "#E67E22", NDM = "#27AE60", SEN = "#2980B9",
                  "KPC-NDM" = "#8E44AD")
-COL_LAB     <- c(ALVAREZ = "#E74C3C", MALBRAN = "#3498DB")
+COL_LAB     <- c(SITE_A = "#E74C3C", SITE_M = "#3498DB")
 COL_REP     <- c(peak_binary         = "#95A5A6",
                  peak_intensity_raw  = "#C0392B",
                  peak_intensity_tic  = "#2980B9",

@@ -51,7 +51,7 @@ main <- function() {
     p <- ggplot(pair_dt, aes(x = interaction(same_strain, cross_lab), y = cosine_distance, fill = same_strain)) +
       geom_boxplot(outlier.alpha = 0.2) +
       theme_bw() +
-      labs(x = "same_strain.cross_lab", y = "Cosine distance", title = "Shared strains across MALBRAN and ALVAREZ")
+      labs(x = "same_strain.cross_lab", y = "Cosine distance", title = "Shared strains across the two sites")
     save_plot(p, "shared_strains_cosine_distance_boxplot", width = 8, height = 5)
   }
 

@@ -47,6 +47,7 @@ Random seeds are fixed inside the scripts; the bootstrap and cross-validation lo
 
 - `scripts_txt/34`: same-strain and between-strain cosine distances at the three aggregation levels of Section 2.6 (replicate, strain-protocol, strain). Its replicate level reproduces the corrected means of `scripts_txt/11`.
 - `scripts_raw/35`: Cliff's delta of the 11,184.7 Da peak for each carbapenemase group against CSKp.
+- The two acquisition sites are labelled `SITE_A` and `SITE_M` throughout, matching the `site` field of the Zenodo manifest; `scripts_raw/15` was renamed accordingly.
 
 ## Changes in v1.3.1
 

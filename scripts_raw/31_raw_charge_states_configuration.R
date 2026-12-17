@@ -28,7 +28,7 @@ main <- function() {
   agg <- aggregate_raw_by_group(pooled$matrix, meta, "strain_treatment")
   m <- as.data.table(agg$metadata); X <- agg$matrix
   nearest <- function(v) { j <- which.min(abs(mz - v)); if (abs(mz[j] - v) <= TOL * v * 2) j else NA_integer_ }
-  A <- m$source_lab == "ALVAREZ" & !is.na(m$label_res_sen)
+  A <- m$source_lab == "SITE_A" & !is.na(m$label_res_sen)
   aa <- which(A); C_A <- suppressWarnings(cor(X[aa, ]))
 
   filas <- list()
@@ -46,7 +46,7 @@ main <- function() {
   print(pares); fwrite(pares, file.path(OUT, "pares_de_carga_por_marcador.csv"))
 
   sen <- m[label_res_sen == "SEN"]
-  shared <- intersect(sen[source_lab == "ALVAREZ", strain_id], sen[source_lab == "MALBRAN", strain_id])
+  shared <- intersect(sen[source_lab == "SITE_A", strain_id], sen[source_lab == "SITE_M", strain_id])
   cat("Sensibles en ambos sitios:", length(shared), "\n")
   mean_cepa <- function(j, lab) {
     idx <- which(m$label_res_sen == "SEN" & m$source_lab == lab & m$strain_id %in% shared)
@@ -56,8 +56,8 @@ main <- function() {
   for (p in PARES) {
     i2 <- nearest(p[1]); i1 <- nearest(p[2])
     if (is.na(i2) || is.na(i1)) { cat("sin bin:", p, "\n"); next }
-    d <- data.table(z2_new = mean_cepa(i2, "ALVAREZ"), z2_old = mean_cepa(i2, "MALBRAN"),
-                    z1_new = mean_cepa(i1, "ALVAREZ"), z1_old = mean_cepa(i1, "MALBRAN"))
+    d <- data.table(z2_new = mean_cepa(i2, "SITE_A"), z2_old = mean_cepa(i2, "SITE_M"),
+                    z1_new = mean_cepa(i1, "SITE_A"), z1_old = mean_cepa(i1, "SITE_M"))
     ok <- with(d, (z2_new + z1_new) > 0 & (z2_old + z1_old) > 0)
     frac_new <- with(d[ok], z2_new / (z2_new + z1_new)); frac_old <- with(d[ok], z2_old / (z2_old + z1_old))
     ef[[length(ef) + 1]] <- data.table(
@@ -112,10 +112,10 @@ peaklist_fraccion <- function() {
     d <- data.table(meta, z2, z1, fr)[(z2 + z1) > 0]
     res <- d[, .(n = .N, z2_med = round(median(z2)), z1_med = round(median(z1)), frac2 = round(median(fr), 3)),
              by = .(source_lab, label_res_sen)][order(source_lab, label_res_sen)]
-    m <- d[source_lab == "MALBRAN"]
-    sh <- intersect(d[source_lab == "ALVAREZ" & label_res_sen == "RES", strain_id], d[source_lab == "MALBRAN" & label_res_sen == "RES", strain_id])
-    a <- d[strain_id %in% sh & source_lab == "ALVAREZ", .(f = mean(fr)), by = strain_id]
-    mm <- d[strain_id %in% sh & source_lab == "MALBRAN", .(f = mean(fr)), by = strain_id]
+    m <- d[source_lab == "SITE_M"]
+    sh <- intersect(d[source_lab == "SITE_A" & label_res_sen == "RES", strain_id], d[source_lab == "SITE_M" & label_res_sen == "RES", strain_id])
+    a <- d[strain_id %in% sh & source_lab == "SITE_A", .(f = mean(fr)), by = strain_id]
+    mm <- d[strain_id %in% sh & source_lab == "SITE_M", .(f = mean(fr)), by = strain_id]
     j <- merge(a, mm, by = "strain_id")
     res[, `:=`(z2 = p[1], z1 = p[2],
                p_clase_sitio_M = signif(wilcox.test(fr ~ label_res_sen, data = m, exact = FALSE)$p.value, 2),

@@ -21,8 +21,8 @@ main <- function() {
   pooled <- readRDS(file.path(RAW_MODULAR_OBJ, "raw_pooled_dataset.rds"))
   agg <- aggregate_raw_by_group(pooled$matrix, as.data.table(pooled$metadata), "strain_treatment")
   m <- as.data.table(agg$metadata); X <- agg$matrix
-  tr <- which(m$source_lab == "ALVAREZ" & !is.na(m$label_res_sen))
-  te <- which(m$source_lab == "MALBRAN" & !is.na(m$label_res_sen))
+  tr <- which(m$source_lab == "SITE_A" & !is.na(m$label_res_sen))
+  te <- which(m$source_lab == "SITE_M" & !is.na(m$label_res_sen))
   sen_a <- unique(m[tr][label_res_sen == "SEN", strain_id])
   sen_m <- unique(m[te][label_res_sen == "SEN", strain_id])
   shared <- intersect(sen_a, sen_m); solo_m <- setdiff(sen_m, sen_a)

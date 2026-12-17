@@ -14,7 +14,7 @@ dir.create(RAW_MODULAR_FIG, recursive = TRUE, showWarnings = FALSE)
 
 build_raw_metadata <- function(design = c("primary", "crosslab", "pooled")) {
   design <- match.arg(design)
-  labs <- if (design == "primary") "ALVAREZ" else c("ALVAREZ", "MALBRAN")
+  labs <- if (design == "primary") "SITE_A" else c("SITE_A", "SITE_M")
   meta <- subset_dataset(load_raw_metadata(labs), design)
   meta[!is.na(label_res_sen)]
 }

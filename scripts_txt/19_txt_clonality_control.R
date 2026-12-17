@@ -128,14 +128,14 @@ within_clone_classifier <- function(meta) {
                                    meta$strain_id[k307], label = "solo_ST307")
   }
 
-  k307_alv <- k307 & meta$source_lab == "ALVAREZ"
-  cat("ST307 solo ALVAREZ: muestras =", sum(k307_alv),
+  k307_alv <- k307 & meta$source_lab == "SITE_A"
+  cat("ST307 at Site A only: samples =", sum(k307_alv),
       " cepas =", uniqueN(meta$strain_id[k307_alv]),
       " RES/SEN =", paste(table(meta$label_res_sen[k307_alv]), collapse = "/"), "\n")
   if (uniqueN(meta$strain_id[k307_alv]) >= 20) {
     out$st307_alv <- run_rf_iterations(X_all[k307_alv, , drop = FALSE],
                                        meta$label_res_sen[k307_alv],
-                                       meta$strain_id[k307_alv], label = "ST307_solo_Alvarez")
+                                       meta$strain_id[k307_alv], label = "ST307_solo_SiteA")
   }
 
   res <- rbindlist(out, fill = TRUE)

@@ -155,15 +155,15 @@ build_task <- function(task) {
                           sign(cliff_TXT) == sign(cliff_RAW)]
 
   if (!is.null(persite)) {
-    a <- persite[sitio == "ALVAREZ" & tarea == task]
-    m <- persite[sitio == "MALBRAN" & tarea == task]
+    a <- persite[sitio == "SITE_A" & tarea == task]
+    m <- persite[sitio == "SITE_M" & tarea == task]
     match_site <- function(d) vapply(dt$mz, function(mz) {
       if (!nrow(d)) return(NA_real_)
       i <- which.min(abs(as.numeric(d$feature) - mz))
       if (length(i) && abs(as.numeric(d$feature)[i] - mz) <= MATCH_DA) d$selection_freq[i] else NA_real_
     }, numeric(1))
-    dt[, estab_Alvarez := match_site(a)]
-    dt[, estab_Malbran := match_site(m)]
+    dt[, estab_SiteA := match_site(a)]
+    dt[, estab_SiteM := match_site(m)]
   } else {
     warning("per_hospital_stability ausente: sin columnas de sitio", call. = FALSE, immediate. = TRUE)
   }

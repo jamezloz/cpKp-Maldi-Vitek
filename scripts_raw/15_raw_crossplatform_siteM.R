@@ -25,23 +25,23 @@ crossplatform_distances <- function(pooled) {
   X <- agg$matrix
   D <- as.matrix(cosine_dist(X))
 
-  shared <- intersect(m[source_lab == "ALVAREZ", unique(strain_id)],
-                      m[source_lab == "MALBRAN", unique(strain_id)])
+  shared <- intersect(m[source_lab == "SITE_A", unique(strain_id)],
+                      m[source_lab == "SITE_M", unique(strain_id)])
   cat("\nCepas SEN medidas en ambos equipos:", length(shared), "\n")
 
   rows <- list()
   for (s in shared) {
-    ia <- which(m$strain_id == s & m$source_lab == "ALVAREZ")
-    im <- which(m$strain_id == s & m$source_lab == "MALBRAN")
+    ia <- which(m$strain_id == s & m$source_lab == "SITE_A")
+    im <- which(m$strain_id == s & m$source_lab == "SITE_M")
     if (!length(ia) || !length(im)) next
     cross_same <- mean(D[ia, im])
-    others_a <- which(m$strain_id != s & m$source_lab == "ALVAREZ" & m$label_res_sen == "SEN")
-    others_m <- which(m$strain_id != s & m$source_lab == "MALBRAN")
+    others_a <- which(m$strain_id != s & m$source_lab == "SITE_A" & m$label_res_sen == "SEN")
+    others_m <- which(m$strain_id != s & m$source_lab == "SITE_M")
     rows[[length(rows) + 1]] <- data.table(
       strain_id = s,
       intra_cepa_cross_sitio = cross_same,
-      inter_cepa_alvarez = if (length(others_a)) mean(D[ia, others_a]) else NA_real_,
-      inter_cepa_malbran = if (length(others_m)) mean(D[im, others_m]) else NA_real_)
+      inter_cepa_siteA = if (length(others_a)) mean(D[ia, others_a]) else NA_real_,
+      inter_cepa_siteM = if (length(others_m)) mean(D[im, others_m]) else NA_real_)
     }
   res <- rbindlist(rows, fill = TRUE)
   save_raw_table(res, "raw_crossplatform_distances")
@@ -49,10 +49,10 @@ crossplatform_distances <- function(pooled) {
   summ <- data.table(
     n_cepas = nrow(res),
     d_misma_cepa_otro_equipo = round(mean(res$intra_cepa_cross_sitio, na.rm = TRUE), 4),
-    d_otras_cepas_alvarez = round(mean(res$inter_cepa_alvarez, na.rm = TRUE), 4),
-    d_otras_cepas_malbran = round(mean(res$inter_cepa_malbran, na.rm = TRUE), 4))
+    d_otras_cepas_siteA = round(mean(res$inter_cepa_siteA, na.rm = TRUE), 4),
+    d_otras_cepas_siteM = round(mean(res$inter_cepa_siteM, na.rm = TRUE), 4))
 
-  wt <- wilcox.test(res$intra_cepa_cross_sitio, res$inter_cepa_alvarez, paired = TRUE)
+  wt <- wilcox.test(res$intra_cepa_cross_sitio, res$inter_cepa_siteA, paired = TRUE)
   summ[, wilcoxon_p := wt$p.value]
   save_raw_table(summ, "raw_crossplatform_summary")
   cat("\nReproducibilidad inter-plataforma:\n"); print(summ)
@@ -64,13 +64,13 @@ external_specificity <- function(pooled) {
   m <- as.data.table(agg$metadata)
   X <- agg$matrix
 
-  tr <- which(m$source_lab == "ALVAREZ" & !is.na(m$label_res_sen))
-  te <- which(m$source_lab == "MALBRAN" & !is.na(m$label_res_sen))
+  tr <- which(m$source_lab == "SITE_A" & !is.na(m$label_res_sen))
+  te <- which(m$source_lab == "SITE_M" & !is.na(m$label_res_sen))
   shared <- intersect(m$strain_id[tr], m$strain_id[te])
 
   tr_disj <- setdiff(tr, which(m$strain_id %in% shared))
   disj_viable <- uniqueN(m$label_res_sen[tr_disj]) >= 2
-  cat("Cepas SEN de Alvarez que NO estan en Malbran:",
+  cat("Site A susceptible strains not measured at Site M:",
       uniqueN(m$strain_id[tr_disj][m$label_res_sen[tr_disj] == "SEN"]),
       "-> variante disjunta", if (disj_viable) "viable" else "imposible", "\n")
 
@@ -87,12 +87,12 @@ external_specificity <- function(pooled) {
                n_falsos_positivos = sum(pred[obs == "SEN"] != "SEN"))
   }
 
-  res <- run(tr, "alvarez_completo")
+  res <- run(tr, "siteA_completo")
   if (disj_viable) {
-    res <- rbindlist(list(res, run(tr_disj, "alvarez_sin_cepas_compartidas")))
+    res <- rbindlist(list(res, run(tr_disj, "siteA_sin_cepas_compartidas")))
   }
-  save_raw_table(res, "raw_external_specificity_malbran")
-  cat("\nValidacion externa en Malbran (todas sensibles -> solo especificidad):\n")
+  save_raw_table(res, "raw_external_specificity_siteM")
+  cat("\nExternal validation at Site M (all susceptible -> specificity only):\n")
   print(res)
   invisible(res)
 }

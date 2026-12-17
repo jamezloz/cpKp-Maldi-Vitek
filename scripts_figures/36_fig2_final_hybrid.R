@@ -20,7 +20,7 @@ mat_raw  <- readRDS(file.path(TXT_OBJ, "txt_matrix_raw.rds"))
 shared_ids <- meta_raw[, .(n = uniqueN(source_lab)), by = strain_id][n > 1]$strain_id
 keep <- meta_raw$strain_id %in% shared_ids
 meta_sh <- meta_raw[keep]; mat_sh <- mat_raw[keep, , drop = FALSE]
-meta_sh[, Site := fifelse(source_lab == "ALVAREZ", "Site A", "Site M")]
+meta_sh[, Site := fifelse(source_lab == "SITE_A", "Site A", "Site M")]
 meta_sh[, Protocol := factor(treatment, levels = c("COL", "EXT"))]
 cat(sprintf("Replicate-level: %d espectros (%d cepas)\n", nrow(mat_sh), uniqueN(meta_sh$strain_id)))
 

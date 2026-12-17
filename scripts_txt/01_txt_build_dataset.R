@@ -3,8 +3,8 @@ source("scripts_txt/00_shared_utils.R")
 main <- function() {
 
   meta_raw <- rbindlist(list(
-    build_txt_metadata(list_spectra(TXT_ALVAREZ_DIR, "txt"), "ALVAREZ"),
-    build_txt_metadata(list_spectra(TXT_MALBRAN_DIR, "txt"), "MALBRAN")
+    build_txt_metadata(list_spectra(TXT_SITE_A_DIR, "txt"), "SITE_A"),
+    build_txt_metadata(list_spectra(TXT_SITE_M_DIR, "txt"), "SITE_M")
   ), fill = TRUE)
 
   mat_raw <- build_txt_matrix(meta_raw, bin_width = 2)

@@ -4,10 +4,10 @@ suppressPackageStartupMessages({
 
 DATA_BASE <- "PATH_TO_SPECTRA"
 
-TXT_ALVAREZ_DIR <- file.path(DATA_BASE, "peaklists_siteA")
-TXT_MALBRAN_DIR <- file.path(DATA_BASE, "peaklists_siteM")
-RAW_ALVAREZ_DIR <- file.path(DATA_BASE, "mzml_siteA")
-RAW_MALBRAN_DIR <- file.path(DATA_BASE, "mzml_siteM")
+TXT_SITE_A_DIR <- file.path(DATA_BASE, "peaklists_siteA")
+TXT_SITE_M_DIR <- file.path(DATA_BASE, "peaklists_siteM")
+RAW_SITE_A_DIR <- file.path(DATA_BASE, "mzml_siteA")
+RAW_SITE_M_DIR <- file.path(DATA_BASE, "mzml_siteM")
 
 
 parse_spectrum_names <- function(paths) {
@@ -77,27 +77,27 @@ list_spectra <- function(dir, ext) {
              full.names = TRUE, ignore.case = TRUE)
 }
 
-load_txt_metadata <- function(labs = c("ALVAREZ", "MALBRAN")) {
+load_txt_metadata <- function(labs = c("SITE_A", "SITE_M")) {
   out <- list()
-  if ("ALVAREZ" %in% labs)
-    out$alv <- build_metadata(list_spectra(TXT_ALVAREZ_DIR, "txt"), "ALVAREZ")
-  if ("MALBRAN" %in% labs)
-    out$mal <- build_metadata(list_spectra(TXT_MALBRAN_DIR, "txt"), "MALBRAN")
+  if ("SITE_A" %in% labs)
+    out$alv <- build_metadata(list_spectra(TXT_SITE_A_DIR, "txt"), "SITE_A")
+  if ("SITE_M" %in% labs)
+    out$mal <- build_metadata(list_spectra(TXT_SITE_M_DIR, "txt"), "SITE_M")
   rbindlist(out, fill = TRUE)
 }
 
-load_raw_metadata <- function(labs = c("ALVAREZ", "MALBRAN")) {
+load_raw_metadata <- function(labs = c("SITE_A", "SITE_M")) {
   out <- list()
-  if ("ALVAREZ" %in% labs)
-    out$alv <- build_metadata(list_spectra(RAW_ALVAREZ_DIR, "mzml"), "ALVAREZ")
-  if ("MALBRAN" %in% labs)
-    out$mal <- build_metadata(list_spectra(RAW_MALBRAN_DIR, "mzml"), "MALBRAN")
+  if ("SITE_A" %in% labs)
+    out$alv <- build_metadata(list_spectra(RAW_SITE_A_DIR, "mzml"), "SITE_A")
+  if ("SITE_M" %in% labs)
+    out$mal <- build_metadata(list_spectra(RAW_SITE_M_DIR, "mzml"), "SITE_M")
   rbindlist(out, fill = TRUE)
 }
 
 subset_dataset <- function(meta, design = c("primary", "crosslab", "pooled")) {
   design <- match.arg(design)
-  if (design == "primary") return(meta[source_lab == "ALVAREZ"])
+  if (design == "primary") return(meta[source_lab == "SITE_A"])
   if (design == "pooled")  return(meta)
   shared <- meta[, .(n_lab = uniqueN(source_lab)), by = strain_id][n_lab == 2, strain_id]
   meta[strain_id %in% shared]

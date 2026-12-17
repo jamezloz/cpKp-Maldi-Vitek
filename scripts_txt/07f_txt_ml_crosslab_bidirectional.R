@@ -40,12 +40,12 @@ main <- function() {
   meta <- meta[keep]; X <- X[keep, , drop = FALSE]
   y <- meta$label_res_sen
 
-  alv <- unique(meta[source_lab == "ALVAREZ", strain_id])
-  mal <- unique(meta[source_lab == "MALBRAN", strain_id])
+  alv <- unique(meta[source_lab == "SITE_A", strain_id])
+  mal <- unique(meta[source_lab == "SITE_M", strain_id])
   shared <- intersect(alv, mal)
 
-  is_alv <- meta$source_lab == "ALVAREZ"
-  is_mal <- meta$source_lab == "MALBRAN"
+  is_alv <- meta$source_lab == "SITE_A"
+  is_mal <- meta$source_lab == "SITE_M"
 
   out <- list()
 
