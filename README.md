@@ -29,9 +29,9 @@ Scripts write to `resultados/TXT_modular/`, `resultados/RAW_modular/`, `resultad
 
 ## Execution order
 
-Peak-list dataset (`scripts_txt/`): `01` → `02` → `03`, `03b`, `03d` → `04` → `08` → `06c`, `06d`, `06e`, `06f` → `07d`, `07f` → `11` → `12` → `15` → `16` → `18` → `19` → `21` → `25` → `30`, `33` → `40` (needs the RAW objects as well) → `benchmark_conformal_txt.py`, `benchmark_dca_txt.py`.
+Peak-list dataset (`scripts_txt/`): `01` → `02` → `03`, `03b`, `03d` → `04` → `08` → `06c`, `06d`, `06e`, `06f` → `07d`, `07f` → `11` → `12` → `15` → `16` → `18` → `19` → `21` → `25` → `30`, `33` → `34` → `40` (needs the RAW objects as well) → `benchmark_conformal_txt.py`, `benchmark_dca_txt.py`.
 
-RAW dataset (`scripts_raw/`): `17` → `01` → `02`, `02b` → `03` → `11` → `07` → `06d` → `24` → `23` → `13` → `12` → `15` → `26` → `28` → `31`, `32` → `benchmark_conformal_raw.py`, `benchmark_dca_raw.py`.
+RAW dataset (`scripts_raw/`): `17` → `01` → `02`, `02b` → `03` → `11` → `07` → `06d` → `24` → `23` → `13` → `12` → `15` → `26` → `28` → `31`, `32` → `35` → `benchmark_conformal_raw.py`, `benchmark_dca_raw.py`.
 
 Then `annotate_candidates.py` (needs network access to the UniProt REST API), the `scripts_supp/build_*.R` exports, and the figures: `scripts_figures/32_fig_pcoa_main.R` (Figure 1), `36_fig2_final_hybrid.R` (Figure 2), `31_fig_shap_composite.R` (Figure 3), `genera_sfig_suplementario.R [N]` (Figures S1–S8).
 
@@ -39,9 +39,14 @@ Then `annotate_candidates.py` (needs network access to the UniProt REST API), th
 
 `scripts_txt/30` and `33` repeat the CRKp/CSKp analyses within each site and test the acquisition period at Site M; `scripts_raw/31` covers charge-state pairs and `32` the strain-disjoint external validation (both use the pooled object written by `scripts_raw/15`).
 
-`scripts_txt/11` gives the same-strain and between-strain distances of Section 3.3, and `scripts_txt/40` repeats the main analyses with partitions blocked by the base strain code (strains with a suffixed second entry, Sections 2.1 and 2.9).
+`scripts_txt/11` gives the same-strain and between-strain distances of Section 3.3 at replicate level and `scripts_txt/34` repeats them at strain-protocol and strain level; `scripts_raw/35` gives the contrasts of the 11,184.7 Da peak against CSKp within each carbapenemase group (Section 3.4.1). and `scripts_txt/40` repeats the main analyses with partitions blocked by the base strain code (strains with a suffixed second entry, Sections 2.1 and 2.9).
 
 Random seeds are fixed inside the scripts; the bootstrap and cross-validation loops (100–200 iterations) take from minutes to a few hours per script.
+
+## Changes in v1.3.2
+
+- `scripts_txt/34`: same-strain and between-strain cosine distances at the three aggregation levels of Section 2.6 (replicate, strain-protocol, strain). Its replicate level reproduces the corrected means of `scripts_txt/11`.
+- `scripts_raw/35`: Cliff's delta of the 11,184.7 Da peak for each carbapenemase group against CSKp.
 
 ## Changes in v1.3.1
 
